@@ -21,10 +21,10 @@ const GROUPED_MENU = Object.fromEntries(
 
 /* Foto che scorrono in dissolvenza nell'hero del Menù (cocktail, taglieri, drink e aperitivo) */
 const MENU_HERO_SLIDES = [
-  '/menu-cocktail.jpg',
-  '/menu-food.jpg',
-  '/menu-analcolici.jpg',
-  '/hero-aperitivo.jpg',
+  '/photos/menu-1.webp',
+  '/photos/menu-2.webp',
+  '/photos/menu-3.webp',
+  '/photos/menu-4.webp',
 ];
 
 const MenuPage = () => {

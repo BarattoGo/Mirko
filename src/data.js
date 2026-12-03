@@ -60,14 +60,14 @@ export const PAGE_SEO = {
     description:
       'Scopri il menù di Shake & Tonic a Novara: cocktail classici e signature, vini e bollicine, mocktail analcolici, bruschettoni, panini, piadine e taglieri.',
     path: '/menu',
-    image: '/gin-tonic.jpg',
+    image: '/logo.jpg',
   },
   gintoneria: {
     title: 'La Gintoneria | Oltre 166 Gin & Matcher — Shake & Tonic Novara',
     description:
       "La Gintoneria d'autore di Shake & Tonic a Novara: oltre 166 etichette di gin selezionati, 9+ toniche artigianali, botaniche fresche e il Gin & Tonic Matcher.",
     path: '/gintoneria',
-    image: '/hero-night.jpg',
+    image: '/logo.jpg',
   },
   privacy: {
     title: 'Privacy Policy | Shake & Tonic Novara',
@@ -127,16 +127,112 @@ export const MOODS = {
 };
 
 export const SIGNATURES = [
-  { n: '01', name: 'Hanky Panky', desc: 'Gin, Vermouth rosso, Fernet Branca', notes: ['Erbaceo', 'Intenso'], price: '€10' },
-  { n: '02', name: 'Bramble', desc: 'Gin, succo di limone, sciroppo di zucchero, liquore alle more', notes: ['Fruttato', 'Fresco'], price: '€8' },
-  { n: '03', name: 'Porn Star Martini', desc: 'Vodka vaniglia, passoa, sciroppo passion fruit, lime', notes: ['Esotico', 'Vellutato'], price: '€7' },
+  {
+    n: '01',
+    name: 'Hanky Panky',
+    desc: 'Gin, Vermouth rosso, Fernet Branca',
+    notes: ['Erbaceo', 'Intenso'],
+    price: '€10',
+    image: '/photos/sig-1.webp',
+    alt: 'Cocktail d’autore rosso servito in coppetta di cristallo su ardesia da Shake & Tonic',
+  },
+  {
+    n: '02',
+    name: 'Bramble',
+    desc: 'Gin, succo di limone, sciroppo di zucchero, liquore alle more',
+    notes: ['Fruttato', 'Fresco'],
+    price: '€8',
+    image: '/photos/sig-2.webp',
+    alt: 'Cocktail fresco in coppetta Martini guarnito con lime da Shake & Tonic a Novara',
+  },
+  {
+    n: '03',
+    name: 'Porn Star Martini',
+    desc: 'Vodka vaniglia, passoa, sciroppo passion fruit, lime',
+    notes: ['Esotico', 'Vellutato'],
+    price: '€7',
+    image: '/photos/sig-3.webp',
+    alt: 'Cocktail classici e signature serviti con ghiaccio cristallino da Shake & Tonic',
+  },
 ];
 
 export const RITUAL = [
-  { n: '01', title: 'Il Ghiaccio', desc: 'Calice balloon raffreddato e ghiaccio pieno a lento scioglimento: il drink resta freddo senza annacquarsi.' },
-  { n: '02', title: 'Il Gin', desc: 'Dosato al jigger, mai a occhio. Scegliamo il distillato in base alle botaniche che vogliamo esaltare.' },
-  { n: '03', title: 'La Tonica', desc: 'Versata lentamente lungo la spirale del bar spoon per preservare ogni singola bollicina.' },
-  { n: '04', title: 'Il Botanico', desc: 'Scorze, erbe fresche e spezie scelte per accompagnare il gin. Il tocco finale che lo rende unico.' },
+  {
+    n: '01',
+    title: 'Il Ghiaccio',
+    desc: 'Calice balloon raffreddato e ghiaccio pieno a lento scioglimento: il drink resta freddo senza annacquarsi.',
+    image: '/photos/ritual-1.webp',
+    alt: 'Preparazione di due calici balloon colmi di ghiaccio cristallino da Shake & Tonic',
+  },
+  {
+    n: '02',
+    title: 'Il Gin',
+    desc: 'Dosato al jigger, mai a occhio. Scegliamo il distillato in base alle botaniche che vogliamo esaltare.',
+    image: '/photos/ritual-2.webp',
+    alt: 'Due calici balloon di Gin Tonic e cocktail davanti alla bottigliera viola di Shake & Tonic',
+  },
+  {
+    n: '03',
+    title: 'La Tonica',
+    desc: 'Versata lentamente lungo la spirale del bar spoon per preservare ogni singola bollicina.',
+    image: '/photos/ritual-3.webp',
+    alt: 'Versamento lento di tonica artigianale nel calice balloon pieno di ghiaccio',
+  },
+  {
+    n: '04',
+    title: 'Il Botanico',
+    desc: 'Scorze, erbe fresche e spezie scelte per accompagnare il gin. Il tocco finale che lo rende unico.',
+    image: '/photos/ritual-4.webp',
+    alt: 'Bartender che rifinisce due Gin Tonic con il bar spoon al bancone di Shake & Tonic',
+  },
+];
+
+export const GALLERY_PHOTOS = [
+  {
+    src: '/photos/gallery-1.webp',
+    caption: 'La Cantina & Atmosfera',
+    alt: 'Calice di vino rosso in sala da Shake & Tonic a Novara',
+  },
+  {
+    src: '/photos/gallery-2.webp',
+    caption: 'Dopocena & Meditazione',
+    alt: 'Cocktail servito in tumbler a lume di candela da Shake & Tonic',
+  },
+  {
+    src: '/photos/gallery-3.webp',
+    caption: 'Brindisi in Compagnia',
+    alt: 'Brindisi con due cocktail rossi in cristallo da Shake & Tonic a Novara',
+  },
+  {
+    src: '/photos/gallery-4.webp',
+    caption: 'Aperitivo al Bancone',
+    alt: 'Cocktail con menta fresca e calice di vino bianco al bancone di Shake & Tonic',
+  },
+  {
+    src: '/photos/gallery-5.webp',
+    caption: 'Calice d’Autore',
+    alt: 'Cocktail rosso guarnito con arancia al bancone di Shake & Tonic',
+  },
+  {
+    src: '/photos/gallery-6.webp',
+    caption: 'Agrumi & Frutti Rossi',
+    alt: 'Drink fresco con arancia rossa e mora fresca da Shake & Tonic',
+  },
+  {
+    src: '/photos/gallery-7.webp',
+    caption: 'Note Botaniche',
+    alt: 'Cocktail agrumato guarnito con foglia di basilico fresco da Shake & Tonic',
+  },
+  {
+    src: '/photos/gallery-8.webp',
+    caption: 'Long Drink Freschi',
+    alt: 'Long drink agrumato con fetta d’arancia e mora al bancone di Shake & Tonic',
+  },
+  {
+    src: '/photos/gallery-9.webp',
+    caption: 'Mixology & Colori',
+    alt: 'Due cocktail fruttati serviti con ghiaccio e scorza d’arancia da Shake & Tonic',
+  },
 ];
 
 /* Profili del Drink & Gin Matcher (10 profili con Gin Tonic + Cocktail reali dalla carta) */

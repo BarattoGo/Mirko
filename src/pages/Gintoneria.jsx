@@ -28,10 +28,10 @@ const GinIntro = () => (
         </div>
         <div className="gin-image reveal">
           <img
-            src="/gin-tonic.jpg"
-            alt="Gin Tonic Signature servito in calice balloon da Shake & Tonic a Novara"
-            width="1024"
-            height="1024"
+            src="/photos/gin-intro.webp"
+            alt="Gin Tonic Signature con calice balloon, gin premium e tonica artigianale da Shake & Tonic a Novara"
+            width="1000"
+            height="1000"
             loading="lazy"
             decoding="async"
           />
@@ -61,7 +61,7 @@ const GintoneriaPage = () => {
   return (
     <>
       <PageHero
-        image="/hero-day.jpg"
+        images={['/photos/hero-3.webp', '/photos/hero-1.webp']}
         label="Di Sera"
         title="La"
         em="Gintoneria"

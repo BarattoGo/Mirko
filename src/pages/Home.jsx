@@ -3,29 +3,41 @@ import { Link } from 'react-router-dom';
 import { Sun, Moon, ArrowRight, CalendarCheck } from 'lucide-react';
 import { MOODS, SIGNATURES, CONTACT, PAGE_SEO } from '../data';
 import { openBookingModal, usePageSEO } from '../hooks';
-import { Counter, CtaBanner, Contact, SectionHeading } from '../components/Sections';
+import { Counter, CtaBanner, Contact, Gallery, SectionHeading } from '../components/Sections';
 
 /* ============ HERO ============ */
 const HERO_SLIDES = [
   {
-    src: '/hero-day.jpg',
-    alt: 'Bottigliera con oltre 166 gin e calici balloon da Shake & Tonic a Novara',
-    night: false,
-  },
-  {
-    src: '/hero-night.jpg',
-    alt: 'Atmosfera serale e bancone illuminato di viola da Shake & Tonic a Novara',
+    src: '/photos/hero-1.webp',
+    alt: 'Dosaggio del gin al jigger su due calici balloon pieni di ghiaccio da Shake & Tonic a Novara',
     night: true,
+    w: 1536,
+    h: 1024,
+    pos: 'center center',
   },
   {
-    src: '/hero-aperitivo.jpg',
-    alt: 'Aperitivo con calici balloon e tagliere da Shake & Tonic a Novara',
-    night: false,
-  },
-  {
-    src: '/hero-bartender.jpg',
-    alt: 'Bartender all’opera dietro il bancone di Shake & Tonic a Novara',
+    src: '/photos/hero-2.webp',
+    alt: 'Bartender all’opera con lo shaker davanti alle luci viola di Shake & Tonic a Novara',
     night: true,
+    w: 1024,
+    h: 1280,
+    pos: 'center 24%',
+  },
+  {
+    src: '/photos/hero-3.webp',
+    alt: 'Bottigliera illuminata con oltre 166 etichette di gin da Shake & Tonic a Novara',
+    night: false,
+    w: 1024,
+    h: 1280,
+    pos: 'center 45%',
+  },
+  {
+    src: '/photos/hero-4.webp',
+    alt: 'Aperitivo al bancone con cocktail e stuzzichini da Shake & Tonic a Novara',
+    night: false,
+    w: 1086,
+    h: 1280,
+    pos: 'center 52%',
   },
 ];
 
@@ -47,8 +59,9 @@ const Hero = () => {
             key={s.src}
             src={s.src}
             alt={s.alt}
-            width="1080"
-            height="1080"
+            width={s.w}
+            height={s.h}
+            style={{ objectPosition: s.pos }}
             fetchPriority={i === 0 ? 'high' : undefined}
             decoding={i === 0 ? undefined : 'async'}
             className={i === slideIdx ? 'active' : ''}
@@ -156,10 +169,10 @@ const About = () => (
         <div className="about-image reveal">
           <div className="about-frame" />
           <img
-            src="/cocktail-signature.jpg"
-            alt="Cocktail Signature d'autore servito da Shake & Tonic a Novara"
-            width="1024"
-            height="1024"
+            src="/photos/about-signature.webp"
+            alt="Cocktail Signature affumicato servito da Shake & Tonic a Novara"
+            width="1000"
+            height="1000"
             loading="lazy"
             decoding="async"
           />
@@ -210,14 +223,28 @@ const Signatures = () => (
       <div className="signature-grid">
         {SIGNATURES.map((s, i) => (
           <article key={s.n} className="signature-card reveal" style={{ '--delay': `${i * 0.12}s` }}>
-            <div className="signature-top">
-              <span className="signature-num">N°{s.n}</span>
-              <span className="signature-price">{s.price}</span>
-            </div>
-            <h3>{s.name}</h3>
-            <p>{s.desc}</p>
-            <div className="signature-notes">
-              {s.notes.map((n) => <span key={n}>{n}</span>)}
+            {s.image && (
+              <div className="signature-media">
+                <img
+                  src={s.image}
+                  alt={s.alt}
+                  width="800"
+                  height="960"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+            <div className="signature-body">
+              <div className="signature-top">
+                <span className="signature-num">N°{s.n}</span>
+                <span className="signature-price">{s.price}</span>
+              </div>
+              <h3>{s.name}</h3>
+              <p>{s.desc}</p>
+              <div className="signature-notes">
+                {s.notes.map((n) => <span key={n}>{n}</span>)}
+              </div>
             </div>
           </article>
         ))}
@@ -238,6 +265,7 @@ const HomePage = () => {
       <MoodSwitch />
       <About />
       <Signatures />
+      <Gallery />
       <CtaBanner
         label="Gin & Tonic Matcher"
         title="Non sai cosa"

@@ -1,11 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Clock, MapPin, Phone, Mail, MessageCircle, Navigation, ArrowRight,
   Citrus, Flower2, Martini, Leaf, Flame, Cherry, Sparkles, ShieldCheck, CalendarCheck,
-  Sun, Wine, GlassWater, Award,
+  Sun, Wine, GlassWater, Award, ChevronLeft, ChevronRight, X,
 } from 'lucide-react';
-import { CONTACT, HOURS, RITUAL, GIN_PROFILES } from '../data';
+import { CONTACT, GALLERY_PHOTOS, HOURS, RITUAL, GIN_PROFILES } from '../data';
 import { openBookingModal, trackEvent, useCountUp, useMapConsent } from '../hooks';
 
 /* ============ HEADING DI SEZIONE ============ */
@@ -81,16 +81,161 @@ export const Ritual = () => (
       <div className="ritual-grid">
         {RITUAL.map((step, i) => (
           <article key={step.n} className="ritual-card reveal" style={{ '--delay': `${i * 0.1}s` }}>
-            <span className="ritual-num">{step.n}</span>
-            <div className="ritual-line" />
-            <h3>{step.title}</h3>
-            <p>{step.desc}</p>
+            {step.image && (
+              <div className="ritual-media">
+                <img
+                  src={step.image}
+                  alt={step.alt}
+                  width="800"
+                  height="1000"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="ritual-num-badge">{step.n}</span>
+              </div>
+            )}
+            <div className="ritual-body">
+              <div className="ritual-line" />
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </div>
           </article>
         ))}
       </div>
     </div>
   </section>
 );
+
+/* ============ GALLERIA "SCATTI DAL BANCONE" (carosello 3:4 + lightbox) ============ */
+export const Gallery = () => {
+  const trackRef = useRef(null);
+  const [lightboxIdx, setLightboxIdx] = useState(null);
+
+  const scrollByCards = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(280, Math.round(el.clientWidth * 0.72));
+    el.scrollBy({ left: dir * step, behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (lightboxIdx === null) return undefined;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      if (e.key === 'ArrowRight') setLightboxIdx((i) => (i + 1) % GALLERY_PHOTOS.length);
+      if (e.key === 'ArrowLeft') setLightboxIdx((i) => (i - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [lightboxIdx]);
+
+  const activePhoto = lightboxIdx !== null ? GALLERY_PHOTOS[lightboxIdx] : null;
+
+  return (
+    <section className="section gallery" id="galleria">
+      <div className="container">
+        <div className="gallery-head reveal">
+          <div className="section-heading align-left">
+            <span className="label">Atmosfera &amp; Mixology</span>
+            <h2>Scatti dal <em>bancone</em></h2>
+          </div>
+          <div className="gallery-controls" aria-label="Controlli galleria">
+            <button
+              type="button"
+              className="gallery-arrow"
+              onClick={() => scrollByCards(-1)}
+              aria-label="Foto precedenti"
+            >
+              <ChevronLeft size={20} />
+            </button>
+            <button
+              type="button"
+              className="gallery-arrow"
+              onClick={() => scrollByCards(1)}
+              aria-label="Foto successive"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+        </div>
+
+        <div className="gallery-track reveal" ref={trackRef}>
+          {GALLERY_PHOTOS.map((photo, idx) => (
+            <button
+              key={photo.src}
+              type="button"
+              className="gallery-card"
+              onClick={() => setLightboxIdx(idx)}
+              aria-label={`Ingrandisci: ${photo.caption}`}
+            >
+              <img
+                src={photo.src}
+                alt={photo.alt}
+                width="840"
+                height="1120"
+                loading="lazy"
+                decoding="async"
+              />
+              <span className="gallery-caption">{photo.caption}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {activePhoto && (
+        <div
+          className="lightbox-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-label={activePhoto.caption}
+          onClick={() => setLightboxIdx(null)}
+        >
+          <button
+            type="button"
+            className="lightbox-close"
+            onClick={() => setLightboxIdx(null)}
+            aria-label="Chiudi anteprima"
+          >
+            <X size={22} />
+          </button>
+          <button
+            type="button"
+            className="lightbox-nav lightbox-prev"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIdx((i) => (i - 1 + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length);
+            }}
+            aria-label="Foto precedente"
+          >
+            <ChevronLeft size={24} />
+          </button>
+          <figure className="lightbox-figure" onClick={(e) => e.stopPropagation()}>
+            <img src={activePhoto.src} alt={activePhoto.alt} width="840" height="1120" />
+            <figcaption>
+              <span>{activePhoto.caption}</span>
+              <small>{lightboxIdx + 1} / {GALLERY_PHOTOS.length}</small>
+            </figcaption>
+          </figure>
+          <button
+            type="button"
+            className="lightbox-nav lightbox-next"
+            onClick={(e) => {
+              e.stopPropagation();
+              setLightboxIdx((i) => (i + 1) % GALLERY_PHOTOS.length);
+            }}
+            aria-label="Foto successiva"
+          >
+            <ChevronRight size={24} />
+          </button>
+        </div>
+      )}
+    </section>
+  );
+};
 
 /* ============ GIN & DRINK MATCHER ============ */
 const ICONS = {
