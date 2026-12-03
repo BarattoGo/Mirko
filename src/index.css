@@ -513,10 +513,10 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--violet-
    ============================================ */
 .hero {
   position: relative;
-  height: 100svh; min-height: 640px;
+  min-height: 100svh;
   display: flex; align-items: center; justify-content: center;
   overflow: hidden;
-  padding-top: var(--nav-h);
+  padding: calc(var(--nav-h) + 2rem) 0 5.5rem;
 }
 .hero-bg { position: absolute; inset: 0; z-index: 0; }
 .hero-bg img {
@@ -540,21 +540,21 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--violet-
     linear-gradient(to bottom, rgba(0, 0, 0, 0.55) 0%, rgba(10, 6, 16, 0.2) 40%, var(--bg) 100%);
 }
 .hero-content {
-  position: relative; z-index: 2;
+  position: relative; z-index: 3;
   text-align: center;
   display: flex; flex-direction: column; align-items: center;
   padding: 0 1.5rem;
-  max-width: 1000px;
+  max-width: 1120px;
 }
-.hero-content .status-pill { margin-bottom: 2.2rem; }
+.hero-content .status-pill { margin-bottom: clamp(1rem, 2.4vh, 1.8rem); }
 .hero-content .label::after { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.7; }
 .hero-title {
   font-family: var(--font-logo);
-  font-size: clamp(3.4rem, 11vw, 8.5rem);
-  line-height: 1;
+  font-size: clamp(3rem, min(8.2vw, 11vh), 6.8rem);
+  line-height: 1.02;
   letter-spacing: 0.01em;
   color: var(--white);
-  margin: 1.6rem 0 1.8rem;
+  margin: clamp(0.85rem, 2vh, 1.4rem) 0 clamp(0.95rem, 2.2vh, 1.5rem);
   text-shadow: 0 10px 60px rgba(123, 44, 191, 0.45);
 }
 .hero-title em {
@@ -564,13 +564,13 @@ h1 em, h2 em, h3 em { font-style: italic; font-weight: 300; color: var(--violet-
   color: var(--violet);
 }
 .hero-subtitle {
-  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-size: clamp(0.98rem, 1.8vw, 1.15rem);
   font-weight: 300;
   color: var(--muted);
   max-width: 520px;
-  margin-bottom: 2.6rem;
+  margin-bottom: clamp(1.35rem, 3vh, 2.2rem);
 }
-.hero-cta-group { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+.hero-cta-group { position: relative; z-index: 3; display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
 
 .hero-bottom {
   position: absolute; bottom: 2rem; left: 0; right: 0; z-index: 2;
