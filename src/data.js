@@ -102,8 +102,8 @@ export const PAGE_SEO = {
 export const HOURS = [
   { label: 'Lunedì — Mercoledì', days: [1, 2, 3], open: 7, close: 22, text: '07:00 — 22:00' },
   { label: 'Giovedì', days: [4], open: 7, close: 24, text: '07:00 — 00:00' },
-  { label: 'Venerdì', days: [5], open: 7, close: 25, text: '07:00 — 01:00' },
-  { label: 'Sabato', days: [6], open: 8, close: 13, text: '08:00 — 13:00' },
+  { label: 'Venerdì', days: [5], open: 7, close: 26, text: '07:00 — 02:00' },
+  { label: 'Sabato', days: [6], open: 8, close: 26, text: '08:00 — 02:00' },
   { label: 'Domenica', days: [0], open: 7, close: 13, text: '07:00 — 13:00' },
 ];
 
