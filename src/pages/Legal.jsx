@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldCheck, Cookie, FileText, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, Cookie, FileText, ArrowLeft } from 'lucide-react';
 import { CONTACT, LEGAL, PAGE_SEO, SITE } from '../data';
-import { reopenCookieConsent, useMapConsent, usePageSEO } from '../hooks';
+import { reopenCookieConsent, usePageSEO } from '../hooks';
 import { PageHero } from '../components/Sections';
 
 const OwnerDetailsBox = () => (
@@ -122,10 +122,19 @@ export const PrivacyPolicyPage = () => {
                 necessari esclusivamente per rispondere alle richieste ricevute.
               </li>
               <li>
-                <strong>Contenuti incorporati di terze parti (Google Maps):</strong> la mappa
-                interattiva presente nella sezione Contatti è bloccata preventivamente e viene
-                caricata solo su esplicita azione o consenso dell’utente. L’attivazione della mappa
-                comporta la connessione ai server di Google Ireland Limited / Google LLC.
+                <strong>Dati statistici anonimi (Umami Analytics):</strong> il sito utilizza
+                Umami, un sistema di statistica web rispettoso della privacy che{' '}
+                <strong>non utilizza cookie</strong>, non memorizza l’indirizzo IP completo e non
+                consente di identificare o seguire il singolo visitatore né tra diversi siti. Vengono
+                rilevate solo informazioni aggregate e anonime, come pagine visitate, sito di
+                provenienza, tipo di dispositivo, browser, sistema operativo, lingua e area
+                geografica approssimativa.
+              </li>
+              <li>
+                <strong>Collegamenti esterni:</strong> il sito non incorpora mappe né altri contenuti
+                di terze parti. I pulsanti “Indicazioni”, “Apri in Google Maps” e “WhatsApp” sono
+                semplici collegamenti: i dati vengono trattati dai rispettivi fornitori solo se
+                l’utente sceglie di cliccarli, secondo le loro informative.
               </li>
             </ul>
 
@@ -143,9 +152,10 @@ export const PrivacyPolicyPage = () => {
                 dell’interessato, art. 6 par. 1 lett. b GDPR).
               </li>
               <li>
-                <strong>Mappe interattive di terze parti (Google Maps):</strong> mostrare la mappa
-                interattiva con la posizione del locale (base giuridica: consenso esplicito
-                dell’interessato, art. 6 par. 1 lett. a GDPR, revocabile in qualsiasi momento).
+                <strong>Statistiche anonime di utilizzo del sito:</strong> comprendere in forma
+                aggregata e anonima come viene utilizzato il sito per migliorarne contenuti e
+                funzionamento (base giuridica: legittimo interesse del Titolare, art. 6 par. 1
+                lett. f GDPR; l’utente può opporsi in qualsiasi momento scrivendo al Titolare).
               </li>
               <li>
                 <strong>Adempimento di obblighi di legge:</strong> ottemperare a obblighi previsti da
@@ -158,10 +168,9 @@ export const PrivacyPolicyPage = () => {
             <p>
               Il trattamento è effettuato con strumenti informatici e telematici adottando misure
               tecniche e organizzative adeguate (incluso il protocollo crittografato HTTPS). Il sito
-              non utilizza strumenti di profilazione commerciale né sistemi di tracciamento
-              statistico basati su cookie di terze parti. Oltre al Titolare, possono avere accesso
-              tecnici o fornitori esterni nominati, ove necessario, Responsabili del Trattamento ex
-              art. 28 GDPR:
+              non utilizza cookie di profilazione né strumenti di tracciamento pubblicitario. Oltre
+              al Titolare, possono avere accesso tecnici o fornitori esterni nominati, ove
+              necessario, Responsabili del Trattamento ex art. 28 GDPR:
             </p>
             <ul>
               <li>
@@ -170,9 +179,10 @@ export const PrivacyPolicyPage = () => {
                 Framework UE-USA).
               </li>
               <li>
-                <strong>Mappe interattive (solo previo consenso):</strong> Google Ireland Limited
-                (Gordon House, Barrow Street, Dublino 4, Irlanda) e Google LLC (USA), aderente
-                all’EU-US Data Privacy Framework.
+                <strong>Statistiche anonime (Umami):</strong> software open source gestito
+                direttamente dal Titolare su infrastruttura Vercel Inc. (USA, adesione al Data
+                Privacy Framework UE-USA). I dati raccolti non vengono ceduti a terzi né utilizzati
+                per finalità pubblicitarie.
               </li>
               <li>
                 <strong>Piattaforma di gestione del consenso (CMP):</strong> CookieYes Limited,
@@ -190,6 +200,10 @@ export const PrivacyPolicyPage = () => {
                 Le comunicazioni inviate volontariamente via email, telefono o WhatsApp sono
                 conservate per il tempo necessario a evadere la richiesta dell’utente, fatti salvi
                 eventuali obblighi di legge.
+              </li>
+              <li>
+                I dati statistici anonimi e aggregati sono conservati per il tempo strettamente
+                necessario alle analisi di utilizzo del sito.
               </li>
               <li>
                 Le preferenze espresse tramite il banner cookie sono conservate per 1 anno (o fino a
@@ -230,7 +244,6 @@ export const PrivacyPolicyPage = () => {
 /* ============ COOKIE POLICY ============ */
 export const CookiePolicyPage = () => {
   usePageSEO(PAGE_SEO.cookie);
-  const { mapAllowed, grantMapConsent, revokeMapConsent } = useMapConsent();
   const [feedback, setFeedback] = useState('');
 
   const handleOpenCmp = () => {
@@ -279,8 +292,7 @@ export const CookiePolicyPage = () => {
             <h2>2. Gestione immediata delle tue preferenze</h2>
             <p>
               Puoi rivedere o modificare in qualsiasi momento le tue preferenze tramite il pannello
-              di gestione del consenso (CookieYes) e gestire lo sblocco della mappa interattiva di
-              Google Maps:
+              di gestione del consenso (CookieYes):
             </p>
 
             <div className="legal-box legal-consent-controls">
@@ -296,26 +308,6 @@ export const CookiePolicyPage = () => {
 
               {feedback && <p className="legal-feedback">{feedback}</p>}
 
-              <div className="legal-consent-row">
-                <div>
-                  <strong>Mappa interattiva Google Maps</strong>
-                  <p>
-                    Stato attuale:{' '}
-                    <span className={mapAllowed ? 'consent-active' : 'consent-denied'}>
-                      {mapAllowed ? 'Attiva (autorizzata)' : 'Bloccata preventivamente'}
-                    </span>
-                  </p>
-                </div>
-                {mapAllowed ? (
-                  <button type="button" className="btn btn-outline" onClick={revokeMapConsent}>
-                    Blocca Google Maps
-                  </button>
-                ) : (
-                  <button type="button" className="btn btn-outline" onClick={grantMapConsent}>
-                    <CheckCircle2 size={15} /> Consenti Google Maps
-                  </button>
-                )}
-              </div>
             </div>
 
             <h2>3. Tipologie di Cookie e Strumenti utilizzati</h2>
@@ -343,12 +335,6 @@ export const CookiePolicyPage = () => {
                     <td>Memorizza lo stato del consenso dell’utente per le diverse categorie di cookie.</td>
                     <td>1 anno</td>
                   </tr>
-                  <tr>
-                    <td><code>shake_tonic_map_consent</code></td>
-                    <td>{SITE.name} (localStorage)</td>
-                    <td>Ricorda se l’utente ha scelto di sbloccare la mappa interattiva nella sezione Contatti.</td>
-                    <td>Persistente (revocabile)</td>
-                  </tr>
                 </tbody>
               </table>
             </div>
@@ -362,14 +348,23 @@ export const CookiePolicyPage = () => {
               installare alcun cookie sul dispositivo del visitatore.
             </p>
 
-            <h3>C. Servizi di Terze Parti incorporati (Google Maps)</h3>
+            <h3>C. Statistiche anonime (Umami) — nessun cookie</h3>
             <p>
-              Nella sezione Contatti è presente una mappa interattiva fornita da Google Maps. Per
-              tutelare la privacy del visitatore, la mappa è <strong>bloccata preventivamente</strong>{' '}
-              e non invia dati a Google finché l’utente non clicca sul pulsante “Mostra mappa
-              interattiva” oppure accetta i cookie tramite il banner. L’utente può in ogni caso
-              aprire l’indirizzo su Google Maps tramite semplice link esterno senza attivare la
-              mappa incorporata.
+              Per conoscere in forma aggregata e anonima quante persone visitano il sito e quali
+              pagine consultano, viene utilizzato <strong>Umami</strong>, un sistema di statistica
+              che <strong>non installa cookie</strong> e non salva informazioni sul dispositivo
+              dell’utente, non memorizza l’indirizzo IP completo e non permette di identificare
+              il singolo visitatore. Per questo motivo non richiede il consenso preventivo ai
+              sensi delle Linee guida del Garante. Maggiori dettagli nella{' '}
+              <Link to="/privacy-policy">Privacy Policy</Link>.
+            </p>
+
+            <h3>D. Contenuti di terze parti</h3>
+            <p>
+              Il sito <strong>non incorpora mappe, video o altri contenuti di terze parti</strong>{' '}
+              che possano installare cookie. Il pulsante “Indicazioni” apre Google Maps in una
+              nuova scheda solo se l’utente sceglie di cliccarlo: da quel momento si applicano le
+              condizioni e l’informativa di Google.
             </p>
 
             <h2>4. Gestione dei Cookie tramite le impostazioni del Browser</h2>

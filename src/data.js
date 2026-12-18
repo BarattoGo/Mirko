@@ -14,8 +14,6 @@ export const SITE = {
     latitude: 45.4384,
     longitude: 8.6186,
   },
-  /* TODO: inserire l'ID di Google Analytics 4 (es. 'G-XXXXXXXXXX') quando disponibile */
-  gaMeasurementId: '',
 };
 
 /* Dati fiscali e societari del Titolare (Footer, Privacy Policy e Note Legali) */
@@ -29,7 +27,7 @@ export const LEGAL = {
   pec: '',
   shareCapital: '',
   privacyEmail: 'info@shakeandtonic.it',
-  lastUpdated: '24 novembre 2026',
+  lastUpdated: '18 dicembre 2026',
 };
 
 export const CONTACT = {
@@ -40,7 +38,6 @@ export const CONTACT = {
   whatsapp: 'https://wa.me/393208080834',
   email: 'info@shakeandtonic.it',
   mapsLink: 'https://www.google.com/maps/search/?api=1&query=Via+Galileo+Galilei+17+28100+Novara',
-  mapsEmbed: 'https://www.google.com/maps?q=Via+Galileo+Galilei+17,+28100+Novara&output=embed',
   /* TODO: sostituire '#' con gli URL reali dei profili social */
   instagram: '#',
   facebook: '#',

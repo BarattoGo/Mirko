@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Clock, MapPin, Phone, Mail, MessageCircle, Navigation, ArrowRight,
-  Citrus, Flower2, Martini, Leaf, Flame, Cherry, Sparkles, ShieldCheck, CalendarCheck,
+  Citrus, Flower2, Martini, Leaf, Flame, Cherry, Sparkles, CalendarCheck,
   Sun, Wine, GlassWater, Award, ChevronLeft, ChevronRight, X,
 } from 'lucide-react';
 import { CONTACT, GALLERY_PHOTOS, HOURS, RITUAL, GIN_PROFILES } from '../data';
-import { openBookingModal, trackEvent, useCountUp, useMapConsent } from '../hooks';
+import { openBookingModal, trackEvent, useCountUp } from '../hooks';
 
 /* ============ HEADING DI SEZIONE ============ */
 export const SectionHeading = ({ label, title, em, text, align = 'center' }) => (
@@ -375,7 +375,6 @@ export const CtaBanner = ({ label, title, em, text, to, cta }) => (
 
 /* ============ CONTATTI ============ */
 export const Contact = () => {
-  const { mapAllowed, grantMapConsent } = useMapConsent();
   const today = new Date().getDay();
 
   return (
@@ -460,52 +459,24 @@ export const Contact = () => {
           </div>
 
           <div className="contact-map reveal">
-            {mapAllowed ? (
-              <>
-                <iframe
-                  title="Mappa Shake & Tonic — Via Galileo Galilei 17, Novara"
-                  src={CONTACT.mapsEmbed}
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-                <div className="map-tint" />
+            <div className="map-consent-placeholder">
+              <div className="map-consent-icon">
+                <MapPin size={26} strokeWidth={1.5} />
+              </div>
+              <h3>{CONTACT.address}</h3>
+              <p className="map-consent-city">{CONTACT.city}</p>
+              <div className="map-consent-actions">
                 <a
                   href={CONTACT.mapsLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => trackEvent('click_directions', { location: 'map_badge' })}
-                  className="map-badge"
+                  onClick={() => trackEvent('click_directions', { location: 'location_card' })}
+                  className="btn btn-primary"
                 >
-                  <MapPin size={14} /> Apri in Google Maps
+                  <Navigation size={15} /> Apri in Google Maps
                 </a>
-              </>
-            ) : (
-              <div className="map-consent-placeholder">
-                <div className="map-consent-icon">
-                  <MapPin size={26} strokeWidth={1.5} />
-                </div>
-                <h3>{CONTACT.address}</h3>
-                <p className="map-consent-city">{CONTACT.city}</p>
-                <p className="map-consent-note">
-                  <ShieldCheck size={14} /> Per tutelare la tua privacy, la mappa interattiva di
-                  Google Maps è disattivata finché non scegli di caricarla.
-                </p>
-                <div className="map-consent-actions">
-                  <button type="button" className="btn btn-primary" onClick={grantMapConsent}>
-                    Mostra mappa interattiva
-                  </button>
-                  <a
-                    href={CONTACT.mapsLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('click_directions', { location: 'map_placeholder' })}
-                    className="btn btn-outline"
-                  >
-                    <Navigation size={15} /> Apri in Google Maps
-                  </a>
-                </div>
               </div>
-            )}
+            </div>
           </div>
         </div>
 
